@@ -1,0 +1,21 @@
+    <!DOCTYPE html>
+    <html xmlns:th="http://www.thymeleaf.org"
+          th:replace="layout :: html(~{::body})">
+    <body>
+    <div th:fragment="content">
+        <h2>REST API dokumentáció</h2>
+        <p>Alap URL: <code>/api/pilotak</code></p>
+        <ul>
+            <li><strong>GET /api/pilotak</strong> – összes pilóta</li>
+            <li><strong>GET /api/pilotak/{id}</strong> – egy pilóta</li>
+            <li><strong>POST /api/pilotak</strong> – új pilóta (JSON body)</li>
+            <li><strong>PUT /api/pilotak/{id}</strong> – pilóta módosítása</li>
+            <li><strong>DELETE /api/pilotak/{id}</strong> – pilóta törlése</li>
+        </ul>
+        <h3>cURL példa</h3>
+        <pre>
+curl -X GET http://localhost:8080/api/pilotak
+        </pre>
+    </div>
+    </body>
+    </html>

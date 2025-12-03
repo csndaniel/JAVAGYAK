@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: html(~{::body})">
+<body>
+<div th:fragment="content">
+    <h2>Pilóta adatai</h2>
+    <form th:object="${pilota}" method="post">
+        <label>ID
+            <input type="number" th:field="*{id}"/>
+        </label>
+        <label>Név
+            <input type="text" th:field="*{nev}"/>
+        </label>
+        <label>Nem (F/N)
+            <input type="text" th:field="*{nem}"/>
+        </label>
+        <label>Születési dátum (ÉÉÉÉ-HH-NN)
+            <input type="date" th:field="*{szuldat}"/>
+        </label>
+        <label>Nemzet
+            <input type="text" th:field="*{nemzet}"/>
+        </label>
+        <button type="submit">Mentés</button>
+    </form>
+</div>
+</body>
+</html>

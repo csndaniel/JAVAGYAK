@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: html(~{::body})">
+<body>
+<div th:fragment="content">
+    <h2>Beküldött üzenetek</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Időpont</th>
+            <th>Név</th>
+            <th>Email</th>
+            <th>Tárgy</th>
+            <th>Üzenet</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="u : ${uzenetek}">
+            <td th:text="${u.kuldesIdeje}"></td>
+            <td th:text="${u.nev}"></td>
+            <td th:text="${u.email}"></td>
+            <td th:text="${u.targy}"></td>
+            <td th:text="${u.szoveg}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

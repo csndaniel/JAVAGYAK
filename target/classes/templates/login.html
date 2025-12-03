@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: html(~{::body})">
+<body>
+<div th:fragment="content">
+    <h2>Bejelentkezés</h2>
+    <div th:if="${param.error}">
+        <p class="error">Hibás felhasználónév vagy jelszó.</p>
+    </div>
+    <div th:if="${param.logout}">
+        <p class="success">Sikeres kijelentkezés.</p>
+    </div>
+    <div th:if="${param.regok}">
+        <p class="success">Sikeres regisztráció, jelentkezz be!</p>
+    </div>
+    <form th:action="@{/login}" method="post">
+        <label>Felhasználónév
+            <input type="text" name="username"/>
+        </label>
+        <label>Jelszó
+            <input type="password" name="password"/>
+        </label>
+        <button type="submit">Belépés</button>
+    </form>
+    <p>Még nincs fiókod? <a th:href="@{/register}">Regisztrálj!</a></p>
+</div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: html(~{::body})">
+<body>
+<div th:fragment="content">
+    <h2>Regisztráció</h2>
+    <div th:if="${error}">
+        <p class="error" th:text="${error}"></p>
+    </div>
+    <form th:action="@{/register}" th:object="${regForm}" method="post">
+        <label>Felhasználónév
+            <input type="text" th:field="*{username}"/>
+        </label>
+        <label>Jelszó
+            <input type="password" th:field="*{password}"/>
+        </label>
+        <button type="submit">Regisztráció</button>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: html(~{::body})">
+<body>
+<div th:fragment="content">
+    <h2>Pilóták</h2>
+    <a th:href="@{/crud/pilota/uj}" class="btn">Új pilóta</a>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Név</th>
+            <th>Nem</th>
+            <th>Születési dátum</th>
+            <th>Nemzet</th>
+            <th>Műveletek</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${pilotak}">
+            <td th:text="${p.id}"></td>
+            <td th:text="${p.nev}"></td>
+            <td th:text="${p.nem}"></td>
+            <td th:text="${p.szuldat}"></td>
+            <td th:text="${p.nemzet}"></td>
+            <td>
+                <a th:href="@{'/crud/pilota/' + ${p.id} + '/szerkeszt'}">Szerkesztés</a>
+                <form th:action="@{'/crud/pilota/' + ${p.id} + '/torles'}" method="post" style="display:inline">
+                    <button type="submit">Törlés</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

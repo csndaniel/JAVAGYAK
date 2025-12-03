@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: html(~{::body})">
+<body>
+<div th:fragment="content">
+    <h1>Üdv az F1 archívumban!</h1>
+    <p>Ez a beadandó projekt egy fiktív F1 archívum webalkalmazás.</p>
+    <ul>
+        <li>Adatbázis menü – pilóták és eredmények</li>
+        <li>Kapcsolat űrlap – üzenet küldése</li>
+        <li>Üzenetek menü – beküldött üzenetek</li>
+        <li>Diagram – Chart.js statisztika</li>
+        <li>CRUD – pilóta karbantartás</li>
+        <li>RESTful – <code>/api/pilotak</code></li>
+        <li>Admin – felhasználók listázása</li>
+    </ul>
+</div>
+</body>
+</html>
